@@ -50,10 +50,10 @@ jobs:
         sudo mkdir -p /workdir
         sudo chown $USER:$GROUPS /workdir
 
-    - name: Install lld for rtl9617c-pe-offload
+    - name: Install LLVM for rtl9617c-pe-offload
       run: |
         sudo apt-get -qq update
-        sudo apt-get -qq install -y lld
+        sudo apt-get -qq install -y lld llvm
     
     - name: Clone source code
       working-directory: /workdir
