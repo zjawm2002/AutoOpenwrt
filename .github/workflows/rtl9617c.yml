@@ -50,9 +50,14 @@ jobs:
         sudo mkdir -p /workdir
         sudo chown $USER:$GROUPS /workdir
 
+    - name: Install lld for rtl9617c-pe-offload
+      run: |
+        sudo apt-get -qq update
+        sudo apt-get -qq install -y lld
+    
     - name: Clone source code
       working-directory: /workdir
-      run: |
+      run: | 
         df -hT $PWD
         git clone $REPO_URL -b $REPO_BRANCH openwrt
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
